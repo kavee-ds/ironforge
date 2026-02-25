@@ -1,0 +1,98 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard - IronForge{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+    <div class="flex justify-between items-center">
+        <h1 class="text-3xl font-bold text-gray-900 dark:text-white">Welcome, {{ user.username }}! 👋</h1>
+    </div>
+
+    <!-- Profile Summary -->
+    <div class="bg-gradient-to-r from-indigo-500 to-purple-600 rounded-2xl p-6 text-white shadow-lg">
+        <h2 class="text-2xl font-bold mb-4">Your Profile</h2>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div>
+                <p class="text-indigo-200">Age</p>
+                <p class="text-2xl font-bold">{{ profile.age|default:"--" }}</p>
+            </div>
+            <div>
+                <p class="text-indigo-200">Height</p>
+                <p class="text-2xl font-bold">{{ profile.height|default:"--" }} cm</p>
+            </div>
+            <div>
+                <p class="text-indigo-200">Weight</p>
+                <p class="text-2xl font-bold">{{ profile.weight|default:"--" }} kg</p>
+            </div>
+            <div>
+                <p class="text-indigo-200">Goal</p>
+                <p class="text-xl font-bold">
+                    {% if profile.goal == 'lose' %}Weight Loss
+                    {% elif profile.goal == 'gain' %}Weight Gain
+                    {% elif profile.goal == 'maintain' %}Maintain Weight
+                    {% else %}Set Goal{% endif %}
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Today's Stats -->
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+        <div class="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg">
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-gray-500 dark:text-gray-400">Calories Today</p>
+                    <p class="text-3xl font-bold text-orange-500">{{ today_calories }}</p>
+                </div>
+                <span class="text-4xl">🔥</span>
+            </div>
+        </div>
+
+        <div class="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg">
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-gray-500 dark:text-gray-400">Water Today</p>
+                    <p class="text-3xl font-bold text-blue-500">{{ today_water|floatformat:1 }}L</p>
+                </div>
+                <span class="text-4xl">💧</span>
+            </div>
+        </div>
+
+        <div class="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg">
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-gray-500 dark:text-gray-400">Workouts Today</p>
+                    <p class="text-3xl font-bold text-green-500">{{ today_workouts }}</p>
+                </div>
+                <span class="text-4xl">🏋️</span>
+            </div>
+        </div>
+
+        <div class="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg">
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-gray-500 dark:text-gray-400">Weekly Streak</p>
+                    <p class="text-3xl font-bold text-purple-500">{{ weekly_streak }} days</p>
+                </div>
+                <span class="text-4xl">🔥</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg">
+        <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-4">Quick Actions</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <a href="{% url 'workout_log' %}" class="bg-indigo-500 hover:bg-indigo-600 text-white p-4 rounded-lg text-center font-semibold transition duration-200">
+                ➕ Add Workout
+            </a>
+            <a href="{% url 'calorie_water_tracker' %}" class="bg-orange-500 hover:bg-orange-600 text-white p-4 rounded-lg text-center font-semibold transition duration-200">
+                ➕ Log Calories
+            </a>
+            <a href="{% url 'calorie_water_tracker' %}" class="bg-blue-500 hover:bg-blue-600 text-white p-4 rounded-lg text-center font-semibold transition duration-200">
+                ➕ Log Water
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

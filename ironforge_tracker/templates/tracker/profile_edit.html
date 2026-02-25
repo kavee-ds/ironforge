@@ -1,0 +1,113 @@
+{% extends 'base.html' %}
+
+{% block title %}Profile - IronForge{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+    <h1 class="text-3xl font-bold text-gray-900 dark:text-white">Your Profile 👤</h1>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Profile Form -->
+        <div class="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg">
+            <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-4">Update Profile</h2>
+            <form method="post" class="space-y-4">
+                {% csrf_token %}
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-gray-700 dark:text-gray-300 mb-2">Age</label>
+                        {{ form.age }}
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 dark:text-gray-300 mb-2">Gender</label>
+                        {{ form.gender }}
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-gray-700 dark:text-gray-300 mb-2">Height (cm)</label>
+                        {{ form.height }}
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 dark:text-gray-300 mb-2">Weight (kg)</label>
+                        {{ form.weight }}
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-gray-700 dark:text-gray-300 mb-2">Activity Level</label>
+                    {{ form.activity_level }}
+                </div>
+                <div>
+                    <label class="block text-gray-700 dark:text-gray-300 mb-2">Fitness Goal</label>
+                    {{ form.goal }}
+                </div>
+                <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-3 rounded-lg font-semibold transition duration-200">
+                    Save Profile
+                </button>
+            </form>
+        </div>
+
+        <!-- BMI Calculator -->
+        <div class="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg">
+            <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-4">BMI Calculator</h2>
+            {% if bmi %}
+            <div class="text-center">
+                <p class="text-gray-600 dark:text-gray-400 mb-2">Your BMI</p>
+                <p class="text-6xl font-bold text-indigo-600 dark:text-indigo-400 mb-4">{{ bmi }}</p>
+                
+                {% if bmi < 18.5 %}
+                <div class="bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 p-4 rounded-lg">
+                    <p class="font-semibold">Underweight</p>
+                    <p class="text-sm">Consider consulting a nutritionist</p>
+                </div>
+                {% elif bmi < 25 %}
+                <div class="bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-200 p-4 rounded-lg">
+                    <p class="font-semibold">Normal Weight</p>
+                    <p class="text-sm">Keep up the good work!</p>
+                </div>
+                {% elif bmi < 30 %}
+                <div class="bg-yellow-100 dark:bg-yellow-900 text-yellow-800 dark:text-yellow-200 p-4 rounded-lg">
+                    <p class="font-semibold">Overweight</p>
+                    <p class="text-sm">Consider a balanced diet and exercise</p>
+                </div>
+                {% else %}
+                <div class="bg-red-100 dark:bg-red-900 text-red-800 dark:text-red-200 p-4 rounded-lg">
+                    <p class="font-semibold">Obese</p>
+                    <p class="text-sm">Consult a healthcare professional</p>
+                </div>
+                {% endif %}
+            </div>
+            {% else %}
+            <div class="text-center text-gray-500 dark:text-gray-400 py-8">
+                <p class="text-xl mb-2">📊</p>
+                <p>Enter your height and weight to calculate BMI</p>
+            </div>
+            {% endif %}
+
+            <div class="mt-6 p-4 bg-gray-50 dark:bg-gray-700 rounded-lg">
+                <p class="text-sm text-gray-600 dark:text-gray-400 mb-2">BMI Categories:</p>
+                <ul class="text-sm text-gray-700 dark:text-gray-300 space-y-1">
+                    <li>• Underweight: &lt; 18.5</li>
+                    <li>• Normal: 18.5 - 24.9</li>
+                    <li>• Overweight: 25 - 29.9</li>
+                    <li>• Obese: ≥ 30</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    input, textarea, select {
+        width: 100%;
+        padding: 0.75rem;
+        border: 1px solid #d1d5db;
+        border-radius: 0.5rem;
+        background-color: white;
+    }
+    .dark input, .dark textarea, .dark select {
+        background-color: #374151;
+        border-color: #4b5563;
+        color: white;
+    }
+</style>
+{% endblock %}

@@ -1,0 +1,208 @@
+{% extends 'base.html' %}
+
+{% block title %}Nutrition Tracker - IronForge{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+    <h1 class="text-3xl font-bold text-gray-900 dark:text-white">Nutrition Tracker 🍎💧</h1>
+
+    <!-- Calorie Recommendations Card -->
+    {% if recommended_calories %}
+    <div class="bg-gradient-to-r from-orange-500 to-red-600 rounded-2xl p-6 text-white shadow-lg">
+        <h2 class="text-2xl font-bold mb-4">Your Daily Calorie Plan 🎯</h2>
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+            <div class="bg-white bg-opacity-20 rounded-lg p-4">
+                <p class="text-orange-100 text-sm">BMR (Base Metabolic Rate)</p>
+                <p class="text-3xl font-bold">{{ bmr|floatformat:0 }}</p>
+                <p class="text-xs text-orange-100 mt-1">Calories at rest</p>
+            </div>
+            <div class="bg-white bg-opacity-20 rounded-lg p-4">
+                <p class="text-orange-100 text-sm">TDEE (Maintenance)</p>
+                <p class="text-3xl font-bold">{{ tdee|floatformat:0 }}</p>
+                <p class="text-xs text-orange-100 mt-1">With activity level</p>
+            </div>
+            <div class="bg-white bg-opacity-20 rounded-lg p-4">
+                <p class="text-orange-100 text-sm">Recommended Daily</p>
+                <p class="text-3xl font-bold">{{ recommended_calories|floatformat:0 }}</p>
+                <p class="text-xs text-orange-100 mt-1">
+                    {% if profile.goal == 'lose' %}For weight loss{% elif profile.goal == 'gain' %}For weight gain{% else %}To maintain{% endif %}
+                </p>
+            </div>
+            <div class="bg-white bg-opacity-20 rounded-lg p-4">
+                <p class="text-orange-100 text-sm">Today's Intake</p>
+                <p class="text-3xl font-bold">{{ today_calories }}</p>
+                <p class="text-xs text-orange-100 mt-1">{{ calorie_percentage|floatformat:0 }}% of goal</p>
+            </div>
+        </div>
+        
+        <!-- Calorie Progress Bar -->
+        <div class="mt-4">
+            <div class="flex justify-between text-sm mb-2">
+                <span>Progress: {{ today_calories }} / {{ recommended_calories|floatformat:0 }} cal</span>
+                <span>{{ calorie_percentage|floatformat:0 }}%</span>
+            </div>
+            <div class="w-full bg-white bg-opacity-30 rounded-full h-3">
+                <div class="bg-white h-3 rounded-full transition-all duration-300" style="width: {{ calorie_percentage }}%"></div>
+            </div>
+        </div>
+
+        <!-- Goal-specific advice -->
+        <div class="mt-4 bg-white bg-opacity-20 rounded-lg p-4">
+            <p class="font-semibold mb-2">💡 Nutrition Tip:</p>
+            {% if profile.goal == 'lose' %}
+            <p class="text-sm">You're in a 500 calorie deficit for healthy weight loss (0.5kg per week). Stay consistent and combine with exercise!</p>
+            {% elif profile.goal == 'gain' %}
+            <p class="text-sm">You're in a 500 calorie surplus for muscle gain (0.5kg per week). Focus on protein-rich foods and strength training!</p>
+            {% else %}
+            <p class="text-sm">You're eating at maintenance to keep your current weight. Perfect for body recomposition!</p>
+            {% endif %}
+        </div>
+    </div>
+    {% else %}
+    <div class="bg-yellow-100 dark:bg-yellow-900 border border-yellow-400 dark:border-yellow-600 rounded-xl p-6">
+        <div class="flex items-start">
+            <span class="text-3xl mr-4">⚠️</span>
+            <div>
+                <h3 class="text-lg font-bold text-yellow-800 dark:text-yellow-200 mb-2">Complete Your Profile for Calorie Recommendations</h3>
+                <p class="text-yellow-700 dark:text-yellow-300 mb-3">To get personalized calorie recommendations, please update your profile with:</p>
+                <ul class="list-disc list-inside text-yellow-700 dark:text-yellow-300 space-y-1 mb-4">
+                    <li>Age, Height, and Weight</li>
+                    <li>Gender</li>
+                    <li>Activity Level</li>
+                    <li>Fitness Goal (Weight Loss, Maintain, or Weight Gain)</li>
+                </ul>
+                <a href="{% url 'profile_edit' %}" class="inline-block bg-yellow-600 hover:bg-yellow-700 text-white px-6 py-2 rounded-lg font-semibold transition duration-200">
+                    Complete Profile Now
+                </a>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Calorie Log -->
+        <div class="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg">
+            <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-4">Log Calories</h2>
+            <form method="post" class="space-y-4">
+                {% csrf_token %}
+                <div>
+                    <label class="block text-gray-700 dark:text-gray-300 mb-2">Calories</label>
+                    {{ calorie_form.calories }}
+                </div>
+                <div>
+                    <label class="block text-gray-700 dark:text-gray-300 mb-2">Meal Description</label>
+                    {{ calorie_form.meal_description }}
+                </div>
+                <div>
+                    <label class="block text-gray-700 dark:text-gray-300 mb-2">Date</label>
+                    {{ calorie_form.date }}
+                </div>
+                <button type="submit" name="calorie_submit" class="w-full bg-orange-500 hover:bg-orange-600 text-white px-6 py-3 rounded-lg font-semibold transition duration-200">
+                    Add Calories
+                </button>
+            </form>
+        </div>
+
+        <!-- Water Log -->
+        <div class="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg">
+            <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-4">Log Water</h2>
+            <form method="post" class="space-y-4">
+                {% csrf_token %}
+                <div>
+                    <label class="block text-gray-700 dark:text-gray-300 mb-2">Amount (Liters)</label>
+                    {{ water_form.amount }}
+                </div>
+                <div>
+                    <label class="block text-gray-700 dark:text-gray-300 mb-2">Date</label>
+                    {{ water_form.date }}
+                </div>
+                <button type="submit" name="water_submit" class="w-full bg-blue-500 hover:bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold transition duration-200">
+                    Add Water
+                </button>
+            </form>
+
+            <!-- Water Progress -->
+            <div class="mt-6">
+                <p class="text-gray-700 dark:text-gray-300 mb-2">Today's Water: {{ today_water|floatformat:1 }}L / 3.0L</p>
+                <div class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-4">
+                    <div class="bg-blue-500 h-4 rounded-full transition-all duration-300" style="width: {{ water_percentage }}%"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Calorie History -->
+    <div class="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg">
+        <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-4">Calorie History</h2>
+        <div class="overflow-x-auto">
+            <table class="w-full">
+                <thead>
+                    <tr class="border-b dark:border-gray-700">
+                        <th class="text-left p-3 text-gray-700 dark:text-gray-300">Date</th>
+                        <th class="text-left p-3 text-gray-700 dark:text-gray-300">Calories</th>
+                        <th class="text-left p-3 text-gray-700 dark:text-gray-300">Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for log in calorie_logs %}
+                    <tr class="border-b dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700">
+                        <td class="p-3 text-gray-900 dark:text-gray-100">{{ log.date }}</td>
+                        <td class="p-3 text-gray-900 dark:text-gray-100">{{ log.calories }}</td>
+                        <td class="p-3 text-gray-900 dark:text-gray-100">{{ log.meal_description|default:"--" }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="3" class="p-3 text-center text-gray-500 dark:text-gray-400">No calorie logs yet.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Water History -->
+    <div class="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg">
+        <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-4">Water History</h2>
+        <div class="overflow-x-auto">
+            <table class="w-full">
+                <thead>
+                    <tr class="border-b dark:border-gray-700">
+                        <th class="text-left p-3 text-gray-700 dark:text-gray-300">Date</th>
+                        <th class="text-left p-3 text-gray-700 dark:text-gray-300">Amount (L)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for log in water_logs %}
+                    <tr class="border-b dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700">
+                        <td class="p-3 text-gray-900 dark:text-gray-100">{{ log.date }}</td>
+                        <td class="p-3 text-gray-900 dark:text-gray-100">{{ log.amount }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="2" class="p-3 text-center text-gray-500 dark:text-gray-400">No water logs yet.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<style>
+    input, textarea {
+        width: 100%;
+        padding: 0.75rem;
+        border: 1px solid #d1d5db;
+        border-radius: 0.5rem;
+        background-color: white;
+    }
+    .dark input, .dark textarea {
+        background-color: #374151;
+        border-color: #4b5563;
+        color: white;
+    }
+    textarea {
+        min-height: 80px;
+    }
+</style>
+{% endblock %}

@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+
+{% block title %}Sign Up - IronForge{% endblock %}
+
+{% block content %}
+<div class="min-h-screen flex items-center justify-center gym-pattern">
+    <div class="max-w-md w-full bg-white dark:bg-gray-800 rounded-2xl shadow-2xl p-8">
+        <div class="text-center mb-8">
+            <h1 class="text-4xl font-bold text-indigo-600 dark:text-indigo-400 mb-2">💪 IronForge</h1>
+            <p class="text-gray-600 dark:text-gray-400">Start Your Fitness Journey</p>
+        </div>
+        
+        <form method="post" class="space-y-4">
+            {% csrf_token %}
+            
+            {% if form.errors %}
+            <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded">
+                Please correct the errors below.
+            </div>
+            {% endif %}
+            
+            <div>
+                <label class="block text-gray-700 dark:text-gray-300 mb-2">Username</label>
+                {{ form.username }}
+                {% if form.username.errors %}
+                <p class="text-red-500 text-sm mt-1">{{ form.username.errors.0 }}</p>
+                {% endif %}
+            </div>
+            
+            <div>
+                <label class="block text-gray-700 dark:text-gray-300 mb-2">Email</label>
+                {{ form.email }}
+            </div>
+            
+            <div>
+                <label class="block text-gray-700 dark:text-gray-300 mb-2">Password</label>
+                {{ form.password1 }}
+                {% if form.password1.errors %}
+                <p class="text-red-500 text-sm mt-1">{{ form.password1.errors.0 }}</p>
+                {% endif %}
+            </div>
+            
+            <div>
+                <label class="block text-gray-700 dark:text-gray-300 mb-2">Confirm Password</label>
+                {{ form.password2 }}
+            </div>
+            
+            <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 rounded-lg transition duration-200">
+                Sign Up
+            </button>
+        </form>
+        
+        <p class="text-center mt-6 text-gray-600 dark:text-gray-400">
+            Already have an account? <a href="{% url 'login' %}" class="text-indigo-600 dark:text-indigo-400 hover:underline">Login</a>
+        </p>
+    </div>
+</div>
+
+<style>
+    input[type="text"], input[type="email"], input[type="password"] {
+        width: 100%;
+        padding: 0.75rem;
+        border: 1px solid #d1d5db;
+        border-radius: 0.5rem;
+        background-color: white;
+    }
+    .dark input[type="text"], .dark input[type="email"], .dark input[type="password"] {
+        background-color: #374151;
+        border-color: #4b5563;
+        color: white;
+    }
+</style>
+{% endblock %}

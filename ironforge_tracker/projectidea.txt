@@ -1,0 +1,53 @@
+I want to build a professional Django-based fitness tracking web application named IronForge.
+
+The application should be designed for gym users to track their workouts, calories, water intake, and fitness progress.
+
+Core Requirements:
+
+Gym-themed login & signup page with fitness doodle/illustrations and modern UI.
+
+Secure authentication using Django’s built-in auth system.
+
+Pages:
+
+Dashboard
+
+Display user profile details (age, height, weight, goal).
+
+Show daily summary (calories, water intake, workout status).
+
+Provide quick-action buttons for adding workout, calories, and water.
+
+Show weekly progress and consistency streak.
+
+Workout Log Page
+
+Allow users to log exercises with sets, reps, weight, duration, and date.
+
+Display previous workouts in a structured table.
+
+Calorie & Water Tracker Page
+
+Log daily calorie intake.
+
+Track water intake with a visual progress bar.
+
+Optional Enhancements
+
+BMI calculator.
+
+Weekly progress charts using Chart.js.
+
+Dark/light mode.
+
+Tech Stack:
+
+Backend: Django
+
+Frontend: HTML, Tailwind CSS
+
+Database: SQLite
+
+Charts: Chart.js
+
+The project should focus on clean architecture, aesthetic UI, and real-world usability, suitable for showcasing in a portfolio or technical interview.
